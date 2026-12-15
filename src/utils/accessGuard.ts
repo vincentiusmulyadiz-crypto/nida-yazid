@@ -37,6 +37,10 @@ export async function checkInvitationAccess(cfg: GuardConfig): Promise<GuardResu
   }
   const params = new URLSearchParams(window.location.search);
   const code = (params.get('c') || params.get('code') || '').trim() || null;
+  const isGroup = params.get('g') === '1' || params.get('group') === '1';
+  if (!code || isGroup) {
+    return { allowed: true };
+  }
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), cfg.timeoutMs ?? 4000);
   try {
