@@ -48,6 +48,7 @@ export const Gift: React.FC<GiftProps> = ({ currentLang, onShowToast }) => {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const { bankAccounts: contextBankAccounts, showPhysicalGift } = useInvitation();
   const bankAccounts = contextBankAccounts?.length ? contextBankAccounts : invitationData.bankAccounts;
+  const t = invitationData.translations[currentLang];
 
   const handleCopyAccount = async (accountNumber: string, _bankName: string, index: number) => {
     await copyTextSafe(accountNumber);
@@ -67,17 +68,20 @@ export const Gift: React.FC<GiftProps> = ({ currentLang, onShowToast }) => {
       transition={{ duration: 0.75, ease: 'easeOut' }}
       className="relative z-20 w-full py-14 px-6 sm:px-8 bg-transparent text-center"
     >
-      {/* Heading: Wedding Gift (without icon and without subtitle) */}
+      {/* Heading: Wedding Gift with Joyfulday-style description */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="mb-8 max-w-md mx-auto text-center"
+        className="mb-8 max-w-sm mx-auto text-center space-y-2.5"
       >
         <h3 className="text-[clamp(28px,6.5cqw,34px)] leading-tight text-[#EADBC8] text-center mx-auto">
           <MixedText text={currentLang === 'id' ? 'TANDA KASIH' : 'WEDDING GIFT'} />
         </h3>
+        <p className="font-['Arimo',sans-serif] text-[12px] sm:text-[12.5px] text-[#F7F5F0]/80 leading-relaxed text-pretty mx-auto text-center">
+          {t.giftSubtitle}
+        </p>
       </motion.div>
 
       {/* Bank Options with Direct Copy Icon Button on each card */}
